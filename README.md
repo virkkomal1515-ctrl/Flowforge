@@ -10,6 +10,7 @@ A visual workflow builder. Design an automation on a drag-and-drop canvas, catch
 - **Validation before publishing:** flags missing triggers, unreachable nodes, cycles and incomplete true/false branches, and links each problem to its node.
 - **Autosave with undo and redo:** edits save after a short pause and retry if a save fails. Undo history holds 50 steps.
 - **Draft and published versions:** publishing stores a snapshot, so later edits never change the version that runs.
+- **Private workspaces without sign-up:** each visitor gets their own workspace, linked to their browser by a secure cookie. Nobody else can see or change it.
 - **Execution preview:** walks the published graph, evaluates conditions and shows a log of each step. It is a simulation and does not call external services.
 
 ## Tech stack
@@ -31,6 +32,7 @@ Next.js 16 (App Router) · React 19 · TypeScript · React Flow · TanStack Quer
 - **The saved format is the domain model, not React Flow's state.** The canvas library can change without a data migration. See [decision 003](docs/decisions/003-persistence.md).
 - **Server data stays in TanStack Query and the draft stays local.** Typing never waits for the network. See [decision 004](docs/decisions/004-server-state-query.md).
 - **Two people saving at once cannot silently overwrite each other.** Every save sends the revision it started from. If the stored revision has moved on, the API answers `409 Conflict`.
+- **Workspace checks happen on the server.** Every query is limited to the visitor's workspace, and incoming workflows are validated before they are stored.
 
 ## Run it locally
 
@@ -42,13 +44,17 @@ You need Node.js 20.12 or later, pnpm 10 and a Supabase project.
    pnpm install
    ```
 
-2. Run the two SQL files in `supabase/migrations` against your Supabase project, in name order.
+2. Run the SQL files in `supabase/migrations` against your Supabase project, in name order.
 3. Copy `.env.example` to `.env.local` and fill in `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. Both stay on the server.
 4. Start the app and open `http://localhost:3000`:
 
    ```bash
    pnpm dev
    ```
+
+## Deploy
+
+FlowForge runs on Vercel with a Supabase database. Run the SQL files as above, then import the repository into Vercel and set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` as environment variables before you deploy.
 
 ## Tests
 
@@ -64,5 +70,5 @@ GitHub Actions runs all of these on every pull request.
 
 ## Known limits
 
-- **There is no sign-in yet.** Anyone who can reach the app can read and change every workflow, so do not host it publicly with real data.
+- **There is no sign-in.** A workspace belongs to one browser, so clearing cookies or changing device starts a new one.
 - Workflows run only as a preview.
