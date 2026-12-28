@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { validateForPublish, type Workflow } from "@/domain";
-import { workflowRepository, WorkflowNotFoundError, WorkflowRevisionConflictError } from "@/features/workflow-persistence/repository";
+import { workflowRepositoryFor, WorkflowNotFoundError, WorkflowRevisionConflictError } from "@/features/workflow-persistence/repository";
+import { InvalidWorkflowError } from "@/lib/workflow/persistence-transforms";
+import { getWorkspaceId } from "@/lib/workspace";
 
 interface RouteContext { params: Promise<{ workflowId: string }> }
 
@@ -13,10 +15,11 @@ export async function POST(request: Request, { params }: RouteContext) {
     if (!workflow || typeof workflow !== "object" || workflow.id !== workflowId) return NextResponse.json({ error: { code: "WORKFLOW_ID_MISMATCH", message: "Workflow id does not match the route." } }, { status: 400 });
     const validation = validateForPublish(workflow);
     if (!validation.valid) return NextResponse.json({ error: { code: "PUBLISH_VALIDATION_FAILED", message: "Workflow cannot be published until all validation errors are resolved.", issues: validation.issues } }, { status: 422 });
-    return NextResponse.json(await workflowRepository.publish(workflow, body.expectedRevision));
+    return NextResponse.json(await workflowRepositoryFor(await getWorkspaceId()).publish(workflow, body.expectedRevision));
   } catch (error) {
     if (error instanceof WorkflowNotFoundError) return NextResponse.json({ error: { code: "NOT_FOUND", message: error.message } }, { status: 404 });
     if (error instanceof WorkflowRevisionConflictError) return NextResponse.json({ error: { code: "REVISION_CONFLICT", message: error.message } }, { status: 409 });
+    if (error instanceof InvalidWorkflowError) return NextResponse.json({ error: { code: "INVALID_WORKFLOW", message: error.message } }, { status: 400 });
     if (error instanceof SyntaxError) return NextResponse.json({ error: { code: "INVALID_JSON", message: "Request body is invalid JSON." } }, { status: 400 });
     return NextResponse.json({ error: { code: "PUBLISH_FAILED", message: "Unable to publish workflow." } }, { status: 500 });
   }

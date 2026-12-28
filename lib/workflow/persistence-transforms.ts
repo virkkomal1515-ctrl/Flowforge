@@ -3,6 +3,7 @@ import type { Workflow, WorkflowEdge, WorkflowNode } from "@/domain";
 
 export interface PersistedWorkflowDto {
   id: string;
+  workspace_id?: string | null;
   name: string;
   description: string;
   status: Workflow["status"];
@@ -46,7 +47,7 @@ const isoUtcTimestampSchema = z.string().refine((value) => {
     && date.getUTCMilliseconds() === Number(fraction.padEnd(3, "0"));
 }, { message: "Invalid ISO UTC timestamp" });
 const persistedWorkflowSchema = z.object({
-  id: z.string().min(1), name: z.string(), description: z.string(), status: z.enum(["draft", "published"]), revision: z.number().int().nonnegative(),
+  id: z.string().min(1), workspace_id: z.uuid().nullable().optional(), name: z.string(), description: z.string(), status: z.enum(["draft", "published"]), revision: z.number().int().nonnegative(),
   graph: graphSchema, created_at: isoUtcTimestampSchema, updated_at: isoUtcTimestampSchema, published_at: isoUtcTimestampSchema.nullable(),
   published_revision: z.number().int().nonnegative().nullable().optional(), published_graph: graphSchema.nullable().optional(),
 }).strict();
@@ -59,6 +60,17 @@ function validateGraphReferences(nodes: WorkflowNode[], edges: WorkflowEdge[]): 
 
 export function toPersistence(workflow: Workflow): PersistedWorkflowDto {
   return { id: workflow.id, name: workflow.name, description: workflow.description, status: workflow.status, revision: workflow.version, graph: structuredClone({ nodes: workflow.nodes, edges: workflow.edges }), created_at: workflow.createdAt, updated_at: workflow.updatedAt, published_at: workflow.publishedAt ?? null };
+}
+
+export const MAX_WORKFLOW_BYTES = 200_000;
+export class InvalidWorkflowError extends Error { constructor(message: string) { super(message); this.name = "InvalidWorkflowError"; } }
+
+/** Checks a workflow sent by a browser before it is stored, so a malformed one never reaches the database. */
+export function parseWorkflowInput(workflow: Workflow): Workflow {
+  let parsed: Workflow;
+  try { parsed = fromPersistence(toPersistence(workflow)); } catch { throw new InvalidWorkflowError("Workflow data is invalid."); }
+  if (JSON.stringify(parsed).length > MAX_WORKFLOW_BYTES) throw new InvalidWorkflowError("Workflow is too large to save.");
+  return parsed;
 }
 
 export function fromPersistence(value: unknown): Workflow {

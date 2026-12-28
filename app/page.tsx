@@ -20,9 +20,9 @@ const nodeStyles = {
 function PreviewNode({ className, type, title, meta }: { className: string; type: keyof typeof nodeStyles; title: string; meta: string }) {
   return (
     <div className={`absolute w-36 rounded-xl border p-3 shadow-sm sm:w-40 ${nodeStyles[type]} ${className}`}>
-      <div className="flex items-center justify-between gap-2"><span className="text-[9px] font-bold uppercase tracking-[0.14em] opacity-60">{type}</span><span className="h-2 w-2 rounded-full bg-current opacity-50" /></div>
+      <div className="flex items-center justify-between gap-2"><span className="text-[9px] font-bold uppercase tracking-[0.14em] opacity-80">{type}</span><span className="h-2 w-2 rounded-full bg-current opacity-50" /></div>
       <p className="mt-2 text-xs font-bold sm:text-sm">{title}</p>
-      <p className="mt-1 truncate text-[10px] opacity-60">{meta}</p>
+      <p className="mt-1 truncate text-[10px] opacity-80">{meta}</p>
     </div>
   );
 }
@@ -36,21 +36,21 @@ function WorkflowPreview() {
         <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-600">Workflow preview</p><p className="mt-1 text-xs font-semibold text-slate-900 sm:text-sm">Request routing</p></div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Published v3</span>
       </div>
-      <div className="relative mx-auto mt-5 h-[315px] w-full max-w-[520px] sm:mt-8 sm:h-[335px]">
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 520 335" fill="none" aria-hidden="true">
-          <path d="M260 78V111" stroke="#94A3B8" strokeWidth="2" />
-          <path d="M260 181V208" stroke="#94A3B8" strokeWidth="2" />
-          <path d="M260 245H150V260" stroke="#94A3B8" strokeWidth="2" />
-          <path d="M260 245H370V260" stroke="#94A3B8" strokeWidth="2" />
-          <circle cx="260" cy="245" r="4" fill="#F59E0B" />
-          <text x="164" y="254" fill="#64748B" fontSize="10">true</text>
-          <text x="378" y="254" fill="#64748B" fontSize="10">false</text>
+      <div className="relative mx-auto mb-6 mt-5 h-[430px] w-full max-w-[520px] sm:mt-8">
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 520 430" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true">
+          <path d="M260 80V110" stroke="#94A3B8" strokeWidth="2" />
+          <path d="M260 190V220" stroke="#94A3B8" strokeWidth="2" />
+          <path d="M260 300V322H164V340" stroke="#94A3B8" strokeWidth="2" />
+          <path d="M260 322H356V340" stroke="#94A3B8" strokeWidth="2" />
+          <circle cx="260" cy="322" r="4" fill="#F59E0B" />
+          <text x="172" y="316" fill="#475569" fontSize="11">true</text>
+          <text x="326" y="316" fill="#475569" fontSize="11">false</text>
         </svg>
         <PreviewNode className="left-1/2 top-0 -translate-x-1/2" type="trigger" title="New request" meta="Incoming event" />
-        <PreviewNode className="left-1/2 top-[105px] -translate-x-1/2" type="action" title="Route request" meta="HTTP action" />
-        <PreviewNode className="left-1/2 top-[200px] -translate-x-1/2" type="condition" title="Priority?" meta="True / false branch" />
-        <PreviewNode className="left-[calc(50%-176px)] top-[255px]" type="notification" title="Notify team" meta="Notification" />
-        <PreviewNode className="right-[calc(50%-176px)] top-[255px]" type="end" title="Finish" meta="Workflow end" />
+        <PreviewNode className="left-1/2 top-[110px] -translate-x-1/2" type="action" title="Route request" meta="HTTP action" />
+        <PreviewNode className="left-1/2 top-[220px] -translate-x-1/2" type="condition" title="Priority?" meta="True / false branch" />
+        <PreviewNode className="left-[calc(50%-176px)] top-[340px]" type="notification" title="Notify team" meta="Notification" />
+        <PreviewNode className="right-[calc(50%-176px)] top-[340px]" type="end" title="Finish" meta="Workflow end" />
       </div>
     </div>
   );
@@ -59,7 +59,7 @@ function WorkflowPreview() {
 export default function HomePage() {
   return (
     <AppShell>
-      <main className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
         <section className="relative overflow-hidden border-b border-slate-100 bg-slate-50/70 px-5 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
           <div className="absolute -left-32 top-8 h-72 w-72 rounded-full bg-indigo-100/70 blur-3xl" aria-hidden="true" /><div className="absolute right-0 top-0 h-96 w-96 rounded-full bg-violet-100/60 blur-3xl" aria-hidden="true" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14">
@@ -74,9 +74,9 @@ export default function HomePage() {
           </div>
         </section>
         <section id="lifecycle" className="px-5 py-12 sm:px-10 sm:py-16 lg:px-14"><div className="mx-auto max-w-7xl"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600">The product loop</p><h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">From idea to reliable execution.</h2><p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base">Keep the workflow editable while you build, then promote a validated version into the snapshot used for execution.</p></div><div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{steps.map(([number, title, description], index) => <article key={number} className="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">{index < steps.length - 1 ? <span className="absolute right-[-11px] top-10 z-10 hidden text-slate-300 lg:block" aria-hidden="true">→</span> : null}<span className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg bg-indigo-50 px-2 text-xs font-bold text-indigo-700">{number}</span><h3 className="mt-5 text-base font-semibold text-slate-950">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{description}</p></article>)}</div></div></section>
-        <section className="border-t border-slate-100 bg-slate-50/70 px-5 py-12 sm:px-10 sm:py-14 lg:px-14"><div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-2"><article className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-sm sm:p-8"><span className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-600">Draft</span><h2 className="mt-3 text-xl font-bold text-slate-950">Build without fear of breaking release.</h2><p className="mt-3 text-sm leading-6 text-slate-600">Your editable graph can change as you configure nodes, connections, and conditions. Autosave keeps the draft synchronized while you work.</p><div className="mt-6 rounded-xl border border-slate-100 bg-slate-50 p-4 text-xs text-slate-500">Editable graph · Autosaved · Validated before publish</div></article><article className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-8"><span className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-600">Published</span><h2 className="mt-3 text-xl font-bold text-slate-950">Execute a stable version.</h2><p className="mt-3 text-sm leading-6 text-slate-600">Publishing promotes the validated draft into a stable snapshot. Execution Preview runs that snapshot without changing the draft you are still editing.</p><div className="mt-6 rounded-xl border border-emerald-100 bg-emerald-50/60 p-4 text-xs text-emerald-800">Stable snapshot · Versioned · Ready for preview</div></article></div></section>
+        <section className="border-t border-slate-100 bg-slate-50/70 px-5 py-12 sm:px-10 sm:py-14 lg:px-14"><div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-2"><article className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-sm sm:p-8"><span className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-600">Draft</span><h2 className="mt-3 text-xl font-bold text-slate-950">Build without fear of breaking release.</h2><p className="mt-3 text-sm leading-6 text-slate-600">Your editable graph can change as you configure nodes, connections, and conditions. Autosave keeps the draft synchronized while you work.</p><div className="mt-6 rounded-xl border border-slate-100 bg-slate-50 p-4 text-xs text-slate-500">Editable graph · Autosaved · Validated before publish</div></article><article className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-8"><span className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Published</span><h2 className="mt-3 text-xl font-bold text-slate-950">Execute a stable version.</h2><p className="mt-3 text-sm leading-6 text-slate-600">Publishing promotes the validated draft into a stable snapshot. Execution Preview runs that snapshot without changing the draft you are still editing.</p><div className="mt-6 rounded-xl border border-emerald-100 bg-emerald-50/60 p-4 text-xs text-emerald-800">Stable snapshot · Versioned · Ready for preview</div></article></div></section>
         <section className="flex flex-col gap-5 border-t border-slate-100 px-5 py-9 sm:px-10 sm:py-11 lg:flex-row lg:items-center lg:justify-between lg:px-14"><div><p className="text-lg font-semibold text-slate-950">Ready to build the next workflow?</p><p className="mt-1 text-sm text-slate-600">Open the workspace and start with a ready-to-edit graph.</p></div><Link href="/dashboard" className="inline-flex min-h-10 items-center justify-center rounded-xl bg-slate-950 px-5 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950">Go to workspace →</Link></section>
-      </main>
+      </div>
     </AppShell>
   );
 }
