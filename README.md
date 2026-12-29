@@ -56,6 +56,8 @@ You need Node.js 20.12 or later, pnpm 10 and a Supabase project.
 
 FlowForge runs on Vercel with a Supabase database. Run the SQL files as above, then import the repository into Vercel and set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` as environment variables before you deploy.
 
+`vercel.json` schedules three small database reads a day through `/api/health`, because Supabase pauses free projects after a week of low activity. This lowers the chance of a pause but does not guarantee it. To stop the checks, delete the `crons` list.
+
 ## Tests
 
 ```bash
